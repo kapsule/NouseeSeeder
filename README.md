@@ -91,6 +91,31 @@ chmod +x seeder
 Si `--dry-run` funciona, el runtime de VTiger se cargó correctamente y puedes
 sembrar datos.
 
+## 🔐 Seguridad de despliegue
+
+La utilidad es de **uso exclusivo por CLI**. En despliegues Apache/Nginx,
+impide su acceso vía web con estas medidas (las dos primeras van incluidas):
+
+**1. Protección en el código** — `seed.php` y `vtiger-runtime.php` abortan si
+no se ejecutan por CLI (`PHP_SAPI`). Independiente del servidor web.
+
+**2. Apache** — el paquete incluye `database/.htaccess` que deniega todo
+acceso HTTP a esa carpeta (Apache lo aplica automáticamente al copiarla).
+
+**3. Nginx** — añade esta regla al bloque `server` de tu instancia:
+
+```nginx
+location ^~ /database/ {
+    deny all;
+    return 404;
+}
+```
+
+> [!NOTE]
+> Verificación rápida: tras instalar, solicita
+> `https://tu-crm.example.com/database/seeders/seed.php` — debe responder
+> **403/404** (o una respuesta vacía de error), nunca ejecutar el seeder.
+
 ## ⚙️ Uso
 
 ```bash

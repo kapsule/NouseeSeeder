@@ -14,6 +14,11 @@
 
 declare(strict_types=1);
 
+// Solo CLI: bloquea cualquier ejecución vía HTTP (defensa en profundidad).
+if (PHP_SAPI !== 'cli') {
+    throw new RuntimeException('Este comando solo puede ejecutarse por CLI.');
+}
+
 require_once __DIR__ . '/Core/Bootstrap.php';
 
 use Nousee\Database\Seeders\Core\Bootstrap;

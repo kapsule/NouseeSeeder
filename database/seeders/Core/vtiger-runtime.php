@@ -16,6 +16,11 @@
 
 declare(strict_types=1);
 
+// Solo CLI: bloquea cualquier ejecución vía HTTP.
+if (PHP_SAPI !== 'cli') {
+    throw new RuntimeException('Runtime solo disponible por CLI.');
+}
+
 chdir(dirname(__DIR__, 3));
 
 require_once 'config.php';
