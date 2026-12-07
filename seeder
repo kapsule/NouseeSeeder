@@ -1,0 +1,9 @@
+#!/usr/bin/env php
+<?php
+/**
+ * Nousee Seeder — CLI Tool (ejecutar desde la raíz del CRM).
+ */
+
+declare(strict_types=1);
+
+require __DIR__ . '/database/seeders/seed.php';
